@@ -1,0 +1,15 @@
+{
+  "model": "hubert_base",
+  "hf_name": "facebook/hubert-base-ls960",
+  "protocol": "MARBLE_NeurIPS_2023_Constrained_Probe",
+  "subset": "full",
+  "max_train_songs_per_class": null,
+  "best_lr": 0.0001,
+  "best_val_loss": 3.2729,
+  "num_classes": 38,
+  "test_chunk_acc": 0.1973,
+  "test_chunk_f1": 0.1194,
+  "test_song_acc": 0.2527,
+  "test_song_f1": 0.1402,
+  "test_song_bal_acc": 0.1643
+}

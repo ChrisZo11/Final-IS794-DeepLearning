@@ -1,0 +1,42 @@
+# Python & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+~$*
+.vscode/
+.idea/
+
+# Raw & chunked WAV datasets (too large for GitHub)
+Data/New_Data/
+Data/Old_Data/
+Data/Music.zip
+Data/Unified/train/
+Data/Unified/val/
+Data/Unified/test/
+Data/Unified/_manifest/
+Data/Unified/metadata.csv
+Data/Unified/corrupt_files.log
+Data/Unified_Pulau/train/
+Data/Unified_Pulau/val/
+Data/Unified_Pulau/test/
+Data/Unified_Pulau/metadata.csv
+Data/Unified_Pulau/corrupt_files.log
+
+# Cached backbone feature tensors (140 MB - 1.88 GB per file)
+outputs/**/features_*.pt
+
+# Note: lightweight probe weights (best_tuned_probe.pt & best_marble_probe.pt, ~1-4.6 MB)
+# and sample audio clips in assets/sample_audio/ ARE kept for Streamlit deployment.

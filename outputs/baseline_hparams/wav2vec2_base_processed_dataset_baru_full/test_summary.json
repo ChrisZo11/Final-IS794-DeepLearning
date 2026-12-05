@@ -1,0 +1,16 @@
+{
+  "model": "wav2vec2_base",
+  "hf_name": "facebook/wav2vec2-base",
+  "protocol": "MARBLE_NeurIPS_2023_Constrained_Probe",
+  "dataset_name": "processed_dataset_baru",
+  "subset": "full",
+  "max_train_songs_per_class": null,
+  "best_lr": 0.0001,
+  "best_val_loss": 3.3147,
+  "num_classes": 38,
+  "test_chunk_acc": 0.2012,
+  "test_chunk_f1": 0.1292,
+  "test_song_acc": 0.2473,
+  "test_song_f1": 0.1479,
+  "test_song_bal_acc": 0.169
+}

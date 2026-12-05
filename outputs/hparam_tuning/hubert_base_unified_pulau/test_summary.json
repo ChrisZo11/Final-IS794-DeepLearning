@@ -1,0 +1,25 @@
+{
+  "model": "hubert_base",
+  "hf_name": "facebook/hubert-base-ls960",
+  "dataset_name": "unified_pulau",
+  "n_trials": 30,
+  "best_val_song_f1": 0.4904,
+  "test_chunk_acc": 0.4395,
+  "test_chunk_f1": 0.4053,
+  "test_song_acc": 0.5484,
+  "test_song_f1": 0.5008,
+  "test_song_bal_acc": 0.5096,
+  "best_hparams": {
+    "lr": 0.0034073726483396065,
+    "weight_decay": 0.002272542508974594,
+    "dropout": 0.4,
+    "hidden_dim": 256,
+    "num_mlp_layers": 2,
+    "use_layernorm": true,
+    "batch_size": 64,
+    "optimizer": "AdamW",
+    "scheduler": "none",
+    "label_smoothing": 0.05,
+    "use_class_weights": true
+  }
+}

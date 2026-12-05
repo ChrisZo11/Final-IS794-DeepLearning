@@ -1,0 +1,5 @@
+run_folder,model,hf_name,protocol,subset,max_train_songs_per_class,best_lr,best_val_loss,num_classes,test_chunk_acc,test_chunk_f1,test_song_acc,test_song_f1,test_song_bal_acc,dataset_name
+hubert_base_processed_dataset_baru_full,hubert_base,facebook/hubert-base-ls960,MARBLE_NeurIPS_2023_Constrained_Probe,full,,0.0001,3.2881,38,0.2023,0.1238,0.2581,0.1471,0.1684,
+hubert_base_processed_lama_full,hubert_base,facebook/hubert-base-ls960,MARBLE_NeurIPS_2023_Constrained_Probe,full,,0.0001,2.8575,37,0.209,0.1256,0.2481,0.1536,0.188,processed_lama
+wav2vec2_base_processed_dataset_baru_full,wav2vec2_base,facebook/wav2vec2-base,MARBLE_NeurIPS_2023_Constrained_Probe,full,,0.0001,3.3147,38,0.2012,0.1292,0.2473,0.1479,0.169,processed_dataset_baru
+wav2vec2_base_processed_lama_full,wav2vec2_base,facebook/wav2vec2-base,MARBLE_NeurIPS_2023_Constrained_Probe,full,,0.0001,2.8238,37,0.2316,0.1455,0.3023,0.2104,0.2416,processed_lama

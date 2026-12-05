@@ -1,0 +1,25 @@
+{
+  "model": "wav2vec2_base",
+  "hf_name": "facebook/wav2vec2-base",
+  "dataset_name": "unified_pulau",
+  "n_trials": 30,
+  "best_val_song_f1": 0.4649,
+  "test_chunk_acc": 0.4403,
+  "test_chunk_f1": 0.3908,
+  "test_song_acc": 0.5376,
+  "test_song_f1": 0.4847,
+  "test_song_bal_acc": 0.4829,
+  "best_hparams": {
+    "lr": 0.0004811305657362584,
+    "weight_decay": 2.106648601704221e-05,
+    "dropout": 0.4,
+    "hidden_dim": 256,
+    "num_mlp_layers": 2,
+    "use_layernorm": true,
+    "batch_size": 64,
+    "optimizer": "AdamW",
+    "scheduler": "cosine",
+    "label_smoothing": 0.05,
+    "use_class_weights": true
+  }
+}

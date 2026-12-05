@@ -1,0 +1,51 @@
+[
+  {
+    "file": "assets/sample_audio/sample_bali_nusa_tenggara.wav",
+    "cluster": "Bali_Nusa_Tenggara",
+    "provinsi": "Bali",
+    "song_id": "Bali__348_Meong-Meong",
+    "start_sec": 80.0
+  },
+  {
+    "file": "assets/sample_audio/sample_jawa.wav",
+    "cluster": "Jawa",
+    "provinsi": "Banten",
+    "song_id": "Banten__1393_Bendrong_Lesung",
+    "start_sec": 115.0
+  },
+  {
+    "file": "assets/sample_audio/sample_kalimantan.wav",
+    "cluster": "Kalimantan",
+    "provinsi": "Kalimantan_Barat",
+    "song_id": "Kalimantan_Barat__411_Ca__Uncang",
+    "start_sec": 50.0
+  },
+  {
+    "file": "assets/sample_audio/sample_maluku.wav",
+    "cluster": "Maluku",
+    "provinsi": "Maluku",
+    "song_id": "Maluku__1119_Aniong_Mama",
+    "start_sec": 295.0
+  },
+  {
+    "file": "assets/sample_audio/sample_papua.wav",
+    "cluster": "Papua",
+    "provinsi": "Papua",
+    "song_id": "Papua__1039_Biak_Kota_Jase",
+    "start_sec": 15.0
+  },
+  {
+    "file": "assets/sample_audio/sample_sulawesi.wav",
+    "cluster": "Sulawesi",
+    "provinsi": "Gorontalo",
+    "song_id": "Gorontalo__542_Hulandalo_Lipuu",
+    "start_sec": 12.5
+  },
+  {
+    "file": "assets/sample_audio/sample_sumatera.wav",
+    "cluster": "Sumatera",
+    "provinsi": "Aceh",
+    "song_id": "Aceh__22_Aceh_Singkil",
+    "start_sec": 217.5
+  }
+]

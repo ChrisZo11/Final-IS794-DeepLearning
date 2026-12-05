@@ -1,0 +1,16 @@
+{
+  "best_val_song_f1": 0.2973,
+  "params": {
+    "lr": 0.00035021314870263846,
+    "weight_decay": 4.06916120286639e-05,
+    "dropout": 0.4,
+    "hidden_dim": 768,
+    "num_mlp_layers": 2,
+    "use_layernorm": true,
+    "batch_size": 64,
+    "optimizer": "AdamW",
+    "scheduler": "reduce_on_plateau",
+    "label_smoothing": 0.05,
+    "use_class_weights": true
+  }
+}
