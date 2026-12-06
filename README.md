@@ -123,8 +123,7 @@ Final_Project/
 │   ├── Preprocess/                        # Skrip pembuatan dataset Unified & Unified_Pulau
 │   └── Train/
 │       ├── Baseline_hparms/               # Eksperimen baseline protokol MARBLE NeurIPS 2023
-│       ├── Hparam_Tuning/                 # Optimasi hyperparameter Optuna (30 trials)
-│       └── Unfreeze_Layer/                # Eksperimen fine-tuning lapisan akhir di Colab
+│       └── Hparam_Tuning/                 # Optimasi hyperparameter Optuna (30 trials)
 ├── Script/                                # Utilitas akuisisi & kurasi audio lagu daerah
 ├── outputs/
 │   ├── baseline_hparams/                  # Bobot probe (.pt), metrik, & plot tahap baseline
@@ -136,7 +135,7 @@ Final_Project/
 
 ## Menjalankan Aplikasi Web (Streamlit)
 
-Aplikasi `app.py` menyediakan antarmuka unggah rekaman lagu daerah (`.wav`, `.mp3`, `.m4a`, `.flac`, `.ogg`) maupun sampel uji bawaan untuk memperoleh prediksi tingkat lagu, distribusi probabilitas wilayah, dinamika prediksi per segmen 5 detik, serta visualisasi gelombang sinyal dan spektrogram.
+Aplikasi `app.py` menyediakan antarmuka unggah rekaman lagu daerah (`.wav`, `.mp3`, `.m4a`, `.flac`, `.ogg`) maupun sampel uji bawaan untuk memperoleh prediksi tingkat lagu, distribusi probabilitas wilayah, dinamika prediksi per segmen 5 detik, visualisasi gelombang sinyal dan spektrogram, serta dukungan **Mode Gelap (*Dark Mode*)** melalui toggle di sidebar.
 
 ### Menjalankan Secara Lokal
 
