@@ -25,39 +25,111 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+# Read before the sidebar toggle renders: Streamlit stores the clicked value in session_state before the rerun.
+DARK_MODE = st.session_state.get("dark_mode", False)
+
+THEMES = {
+    False: {
+        "bg": "#FFFFFF", "bg2": "#F8FAFC", "text": "#0F172A", "sub": "#334155",
+        "muted": "#64748B", "border": "#E2E8F0", "grid": "#CBD5E1", "accent": "#1E40AF",
+    },
+    True: {
+        "bg": "#0F172A", "bg2": "#1E293B", "text": "#E2E8F0", "sub": "#CBD5E1",
+        "muted": "#94A3B8", "border": "#334155", "grid": "#475569", "accent": "#60A5FA",
+    },
+}
+T = THEMES[DARK_MODE]
+
 st.markdown(
-    """
+    f"""
     <style>
-    .block-container { padding-top: 1.8rem; padding-bottom: 2.5rem; }
-    .pred-card {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-left: 5px solid #1E40AF;
+    .block-container {{ padding-top: 1.8rem; padding-bottom: 2.5rem; }}
+    .pred-card {{
+        background: {T["bg2"]};
+        border: 1px solid {T["border"]};
+        border-left: 5px solid {T["accent"]};
         border-radius: 8px;
         padding: 1.1rem 1.3rem;
         margin-bottom: 1rem;
-    }
-    .pred-label {
+    }}
+    .pred-label {{
         font-size: 0.82rem;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: #64748B;
+        color: {T["muted"]};
         margin-bottom: 0.2rem;
-    }
-    .pred-value {
+    }}
+    .pred-value {{
         font-size: 1.65rem;
         font-weight: 700;
-        color: #0F172A;
+        color: {T["text"]};
         margin-bottom: 0.2rem;
-    }
-    .pred-sub {
+    }}
+    .pred-sub {{
         font-size: 0.92rem;
-        color: #334155;
-    }
+        color: {T["sub"]};
+    }}
     </style>
     """,
     unsafe_allow_html=True,
 )
+
+if DARK_MODE:
+    # Streamlit has no API to switch the theme at runtime, so dark mode overrides the light theme with CSS.
+    st.markdown(
+        f"""
+        <style>
+        .stApp, [data-testid="stHeader"] {{ background-color: {T["bg"]}; color: {T["text"]}; }}
+        [data-testid="stSidebar"], [data-testid="stSidebarContent"] {{ background-color: {T["bg2"]}; }}
+        .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5, .stApp h6,
+        .stApp p, .stApp li, .stApp label, .stApp summary, .stApp strong,
+        [data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"],
+        [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {{ color: {T["text"]}; }}
+        [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p,
+        [data-testid="stFileUploaderDropzone"] small {{ color: {T["muted"]}; }}
+        .stApp code {{ background-color: {T["bg2"]}; color: {T["accent"]}; }}
+        .stApp hr {{ border-color: {T["border"]}; }}
+        [data-testid="stHeader"] button, [data-testid="stHeader"] svg,
+        [data-testid="stSidebar"] button svg {{ color: {T["text"]}; fill: currentColor; }}
+        .stSelectbox .react-aria-ComboBox > div, [data-baseweb="select"] > div,
+        [data-testid="stFileUploaderDropzone"], [data-testid="stExpander"] details {{
+            background-color: {T["bg2"]}; border-color: {T["border"]}; color: {T["text"]};
+        }}
+        .stSelectbox input {{ color: {T["text"]}; }}
+        .stSelectbox svg, [data-testid="stFileUploaderDropzone"] span {{ color: {T["muted"]}; }}
+        [data-testid="stSelectboxVirtualDropdown"] {{ background-color: {T["bg2"]}; }}
+        [data-testid="stSelectboxVirtualDropdown"] [role="option"] {{ color: {T["text"]}; }}
+        [data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+        [data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"] {{
+            background-color: {T["border"]};
+        }}
+        .stApp {{ color-scheme: dark; }}
+        [data-testid="stExpander"] summary, [data-testid="stExpander"] summary:hover {{
+            background-color: {T["bg2"]}; color: {T["text"]};
+        }}
+        /* st.dataframe is drawn on a canvas that ignores CSS colors, so invert it instead. */
+        [data-testid="stDataFrame"] {{ filter: invert(0.92) hue-rotate(180deg); }}
+        [data-testid="stCheckbox"] label:has(input:not(:checked)) > div:first-of-type,
+        [data-testid="stRadioOption"]:has(input:not(:checked)) > div > div,
+        [data-testid="stRadioOption"]:has(input:not(:checked)) > div > div > div {{
+            background-color: {T["bg2"]}; border-color: {T["muted"]};
+        }}
+        [data-testid="stFileUploaderDropzone"] button {{
+            background-color: {T["bg"]}; color: {T["text"]}; border-color: {T["border"]};
+        }}
+        [data-baseweb="popover"] ul, [data-baseweb="popover"] li, [data-baseweb="menu"] {{
+            background-color: {T["bg2"]}; color: {T["text"]};
+        }}
+        [data-baseweb="popover"] li:hover, [data-baseweb="popover"] li[aria-selected="true"] {{
+            background-color: {T["border"]};
+        }}
+        [data-baseweb="tab-list"] {{ border-color: {T["border"]}; }}
+        [data-baseweb="tab"] p {{ color: {T["muted"]}; }}
+        [data-baseweb="tab"][aria-selected="true"] p {{ color: {T["text"]}; }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
 # ---------------------------------------------------------------------------
 # Constants & Paths
@@ -340,14 +412,32 @@ def predict_chunks(
 # ---------------------------------------------------------------------------
 # Visualization Helpers
 # ---------------------------------------------------------------------------
+def plot_style():
+    """Matplotlib colors that follow the active light/dark theme."""
+    return plt.rc_context({
+        "figure.facecolor": T["bg"],
+        "axes.facecolor": T["bg"],
+        "savefig.facecolor": T["bg"],
+        "text.color": T["text"],
+        "axes.labelcolor": T["text"],
+        "axes.titlecolor": T["text"],
+        "axes.edgecolor": T["border"],
+        "xtick.color": T["muted"],
+        "ytick.color": T["muted"],
+        "grid.color": T["grid"],
+        "legend.facecolor": T["bg2"],
+        "legend.edgecolor": T["border"],
+        "legend.labelcolor": T["text"],
+    })
+
+
 def plot_waveform_and_spectrogram(audio: np.ndarray, chunks: list[dict]) -> plt.Figure:
     fig, axes = plt.subplots(2, 1, figsize=(10.5, 4.4), dpi=140, gridspec_kw={"height_ratios": [1, 1.25]})
-    fig.patch.set_facecolor("white")
 
     # Waveform (downsample for fast plotting on long songs)
     step = max(1, len(audio) // 12000)
     t = np.arange(0, len(audio), step) / TARGET_SR
-    axes[0].plot(t, audio[::step], color="#1E40AF", linewidth=0.65, alpha=0.88)
+    axes[0].plot(t, audio[::step], color=T["accent"], linewidth=0.65, alpha=0.88)
     for c in chunks:
         axes[0].axvspan(c["start_sec"], c["end_sec"], color="#0D9488", alpha=0.08)
     axes[0].set_xlim(0, max(len(audio) / TARGET_SR, 0.1))
@@ -377,9 +467,8 @@ def plot_waveform_and_spectrogram(audio: np.ndarray, chunks: list[dict]) -> plt.
 def plot_probability_bars(df_probs: pd.DataFrame, top_k: int) -> plt.Figure:
     sub = df_probs.head(top_k).iloc[::-1]
     fig, ax = plt.subplots(figsize=(7.2, max(3.2, 0.42 * len(sub) + 0.9)), dpi=140)
-    fig.patch.set_facecolor("white")
 
-    colors = ["#94A3B8"] * (len(sub) - 1) + ["#1E40AF"]
+    colors = ["#94A3B8"] * (len(sub) - 1) + [T["accent"]]
     bars = ax.barh(sub["Wilayah"], sub["Probabilitas (%)"], color=colors, height=0.62)
     ax.set_xlim(0, max(100.0, float(sub["Probabilitas (%)"].max()) * 1.18))
     ax.set_xlabel("Probabilitas Tingkat Lagu (%)", fontsize=9)
@@ -389,7 +478,7 @@ def plot_probability_bars(df_probs: pd.DataFrame, top_k: int) -> plt.Figure:
 
     for bar in bars:
         w = bar.get_width()
-        ax.text(w + 1.0, bar.get_y() + bar.get_height() / 2, f"{w:.2f}%", va="center", fontsize=8.5, color="#0F172A")
+        ax.text(w + 1.0, bar.get_y() + bar.get_height() / 2, f"{w:.2f}%", va="center", fontsize=8.5, color=T["text"])
 
     plt.tight_layout()
     return fig
@@ -397,10 +486,9 @@ def plot_probability_bars(df_probs: pd.DataFrame, top_k: int) -> plt.Figure:
 
 def plot_chunk_timeline(chunk_probs: np.ndarray, chunks: list[dict], class_names: list[str], top_indices: list[int]) -> plt.Figure:
     fig, ax = plt.subplots(figsize=(7.2, 3.6), dpi=140)
-    fig.patch.set_facecolor("white")
 
     x_sec = [c["start_sec"] for c in chunks]
-    palette = ["#1E40AF", "#0D9488", "#D97706", "#64748B"]
+    palette = [T["accent"], "#0D9488", "#D97706", "#94A3B8" if DARK_MODE else "#64748B"]
     for rank, cls_idx in enumerate(top_indices[:4]):
         ax.plot(
             x_sec,
@@ -425,6 +513,7 @@ def plot_chunk_timeline(chunk_probs: np.ndarray, chunks: list[dict], class_names
 # Sidebar Controls
 # ---------------------------------------------------------------------------
 with st.sidebar:
+    st.toggle("Mode Gelap", key="dark_mode")
     st.markdown("### Konfigurasi Model")
     selected_scenario_label = st.radio(
         "Tingkat Klasifikasi",
@@ -612,13 +701,15 @@ with tab_demo:
                 col_left, col_right = st.columns([1.15, 1.0])
                 with col_left:
                     top_k_bar = 7 if num_classes == 7 else 10
-                    fig_bar = plot_probability_bars(df_probs, top_k=top_k_bar)
+                    with plot_style():
+                        fig_bar = plot_probability_bars(df_probs, top_k=top_k_bar)
                     st.pyplot(fig_bar, use_container_width=True)
                     plt.close(fig_bar)
 
                 with col_right:
                     if len(chunks) > 1:
-                        fig_tl = plot_chunk_timeline(chunk_probs, chunks, class_names, [int(i) for i in sorted_indices[:4]])
+                        with plot_style():
+                            fig_tl = plot_chunk_timeline(chunk_probs, chunks, class_names, [int(i) for i in sorted_indices[:4]])
                         st.pyplot(fig_tl, use_container_width=True)
                         plt.close(fig_tl)
                     else:
@@ -626,7 +717,8 @@ with tab_demo:
                         st.dataframe(df_probs, use_container_width=True, hide_index=True)
 
                 st.markdown("#### Visualisasi Sinyal & Spektrogram")
-                fig_wave = plot_waveform_and_spectrogram(proc_audio, chunks)
+                with plot_style():
+                    fig_wave = plot_waveform_and_spectrogram(proc_audio, chunks)
                 st.pyplot(fig_wave, use_container_width=True)
                 plt.close(fig_wave)
 
