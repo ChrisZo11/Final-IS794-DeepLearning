@@ -580,7 +580,7 @@ tab_demo, tab_eval, tab_about = st.tabs([
 with tab_demo:
     input_mode = st.radio(
         "Sumber Rekaman Audio",
-        options=["Unggah File Audio Sendiri", "Gunakan Sampel Lagu Uji (Test Set)"],
+        options=["Unggah File Audio Sendiri", "Rekam dari Mikrofon", "Gunakan Sampel Lagu Uji (Test Set)"],
         horizontal=True,
     )
 
@@ -597,6 +597,12 @@ with tab_demo:
         if uploaded is not None:
             audio_bytes = uploaded.getvalue()
             audio_suffix = Path(uploaded.name).suffix.lower() or ".wav"
+            default_peak_norm = True
+    elif input_mode == "Rekam dari Mikrofon":
+        recorded = st.audio_input("Rekam lagu daerah lewat mikrofon (disarankan minimal 5 detik)")
+        if recorded is not None:
+            audio_bytes = recorded.getvalue()
+            audio_suffix = ".wav"
             default_peak_norm = True
     else:
         manifest_path = PROJECT_ROOT / "assets" / "sample_audio" / "manifest.json"
