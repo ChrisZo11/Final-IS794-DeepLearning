@@ -268,6 +268,29 @@ def load_probe(run_dir_str: str, num_classes: int):
 # ---------------------------------------------------------------------------
 # Audio Decoding & Preprocessing Pipeline
 # ---------------------------------------------------------------------------
+# Approximate (lat, lon) per label: island-cluster centroids and provincial capitals.
+REGION_COORDS = {
+    "Sumatera": (-0.5, 101.5), "Jawa": (-7.3, 110.0), "Kalimantan": (0.5, 114.0),
+    "Sulawesi": (-2.0, 120.5), "Bali_Nusa_Tenggara": (-8.6, 118.0), "Maluku": (-3.2, 129.0),
+    "Papua": (-4.0, 138.0),
+    "Aceh": (4.7, 96.75), "Bali": (-8.4, 115.2), "Banten": (-6.4, 106.1), "Bengkulu": (-3.8, 102.3),
+    "Gorontalo": (0.6, 122.4), "Jakarta": (-6.2, 106.85), "Jambi": (-1.6, 103.6),
+    "Jawa_Barat": (-6.9, 107.6), "Jawa_Tengah": (-7.15, 110.1), "Jawa_Timur": (-7.5, 112.5),
+    "Kalimantan_Barat": (-0.1, 111.1), "Kalimantan_Selatan": (-3.1, 115.3),
+    "Kalimantan_Tengah": (-1.7, 113.4), "Kalimantan_Timur": (0.5, 116.4), "Kalimantan_Utara": (3.0, 116.0),
+    "Kepulauan_Bangka_Belitung": (-2.7, 106.4), "Kepulauan_Riau": (1.0, 104.5), "Lampung": (-4.6, 105.4),
+    "Maluku_Utara": (1.6, 127.8), "Nusa_Tenggara_Barat": (-8.65, 117.4),
+    "Nusa_Tenggara_Timur": (-8.65, 121.1), "Papua_Barat": (-1.3, 133.2), "Papua_Barat_Daya": (-1.0, 131.5),
+    "Papua_Pegunungan": (-4.1, 138.9), "Papua_Selatan": (-7.0, 139.8), "Papua_Tengah": (-3.6, 136.1),
+    "Riau": (0.3, 101.7), "Sulawesi_Barat": (-2.8, 119.2), "Sulawesi_Selatan": (-3.7, 120.0),
+    "Sulawesi_Tengah": (-1.4, 121.4), "Sulawesi_Tenggara": (-4.1, 122.2), "Sulawesi_Utara": (1.0, 124.6),
+    "Sumatera_Barat": (-0.7, 100.8), "Sumatera_Selatan": (-3.3, 104.0), "Sumatera_Utara": (2.1, 99.5),
+    "Yogyakarta": (-7.8, 110.4),
+}
+# Province-level "Papua"/"Maluku" share names with clusters; their provincial capitals:
+PROVINCE_COORDS_OVERRIDE = {"Papua": (-2.5, 140.7), "Maluku": (-3.7, 128.2)}
+
+
 def format_label(name: str) -> str:
     return name.replace("_", " ")
 
@@ -715,6 +738,24 @@ with tab_demo:
                     else:
                         st.markdown("**Tabel Probabilitas Lengkap**")
                         st.dataframe(df_probs, use_container_width=True, hide_index=True)
+
+                st.markdown("#### Peta Asal Wilayah Prediksi")
+                coords = dict(REGION_COORDS)
+                if scenario_cfg["suffix"] == "unified":
+                    coords.update(PROVINCE_COORDS_OVERRIDE)
+                map_rows = [
+                    {
+                        "lat": coords[c][0],
+                        "lon": coords[c][1],
+                        # radius in meters, scaled by song-level probability
+                        "size": 15000 + float(song_probs[i]) * 250000,
+                        "color": T["accent"] if i == top_idx else "#94A3B888",
+                    }
+                    for i, c in enumerate(class_names)
+                    if c in coords
+                ]
+                st.map(pd.DataFrame(map_rows), latitude="lat", longitude="lon", size="size", color="color", zoom=3)
+                st.caption(f"Titik biru = prediksi teratas (**{top_label}**); ukuran titik sebanding dengan probabilitas.")
 
                 st.markdown("#### Visualisasi Sinyal & Spektrogram")
                 with plot_style():
